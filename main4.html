@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SwachhUni - Clean Campus Initiative</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Global Styles */
+        :root {
+            --primary-blue: #1e88e5;
+            --secondary-green: #43a047;
+            --light-gray: #f8f9fa;
+            --dark-gray: #333;
+            --medium-gray: #6c757d;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--dark-gray);
+            background-color: var(--light-gray);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .page {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(to right, var(--primary-blue), var(--secondary-green));
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: white;
+        }
+        
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+        }
+        
+        nav a:hover, nav a.active-nav {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* Footer Styles */
+        footer {
+            background: linear-gradient(to right, var(--primary-blue), var(--secondary-green));
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            margin-top: auto;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .social-icons a {
+            color: white;
+            font-size: 1.5rem;
+        }
+        
+        /* Button Styles */
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background-color: var(--secondary-green);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-weight: 500;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+        
+        .btn:hover {
+            background-color: #388e3c;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--secondary-green);
+            color: var(--secondary-green);
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--secondary-green);
+            color: white;
+        }
+        
+        .btn-large {
+            padding: 15px 30px;
+            font-size: 1.1rem;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-blue);
+        }
+        
+        .btn-primary:hover {
+            background-color: #1976d2;
+        }
+        
+        /* Card Styles */
+        .card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 4rem 0;
+            text-align: center;
+            background: linear-gradient(rgba(255,255,255,0.9), rgba(255,255,255,0.9)), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%23f0f7ff"/><path d="M0,0 L100,100" stroke="%23e3f2fd" stroke-width="1"/><path d="M100,0 L0,100" stroke="%23e3f2fd" stroke-width="1"/></svg>');
+            background-size: cover;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--primary-blue);
+            background: linear-gradient(to right, var(--primary-blue), var(--secondary-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--medium-gray);
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+        
+        /* How It Works Section */
+        .how-it-works {
+            padding: 3rem 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--primary-blue);
+            position: relative;
+            padding-bottom: 1rem;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary-blue), var(--secondary-green));
+            border-radius: 2px;
+        }
+        
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .step {
+            text-align: center;
+            padding: 2rem;
+        }
+        
+        .step-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1rem;
+            background: #e8f5e9;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--secondary-green);
+            font-size: 2rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        
+        /* Recent Reports */
+        .reports-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .report-card {
+            overflow: hidden;
+        }
+        
+        .report-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px 10px 0 0;
+        }
+        
+        /* Form Styles */
+        .form-container {
+            max-width: 600px;
+            margin: 2rem auto;
+            padding: 2rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--dark-gray);
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(30, 136, 229, 0.1);
+        }
+        
+        .form-select {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1rem;
+            background: white;
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            background-size: 1em;
+        }
+        
+        textarea.form-input {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        /* Upload Area */
+        .upload-area {
+            border: 2px dashed #ddd;
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: border-color 0.3s, background-color 0.3s;
+        }
+        
+        .upload-area:hover {
+            border-color: var(--primary-blue);
+            background-color: #f5f9ff;
+        }
+        
+        .upload-icon {
+            font-size: 2.5rem;
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+        }
+        
+        .image-preview {
+            max-width: 100%;
+            margin-top: 1rem;
+            border-radius: 8px;
+            display: none;
+        }
+        
+        /* Table Styles */
+        .leaderboard-container {
+            overflow-x: auto;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        
+        th {
+            background-color: var(--primary-blue);
+            color: white;
+            font-weight: 500;
+        }
+        
+        tr:hover {
+            background-color: #f5f5f5;
+        }
+        
+        .rank {
+            font-weight: bold;
+            color: var(--primary-blue);
+        }
+        
+        /* Accordion Styles */
+        .accordion {
+            margin-bottom: 1rem;
+        }
+        
+        .accordion-header {
+            padding: 1.2rem;
+            background: white;
+            border: none;
+            width: 100%;
+            text-align: left;
+            font-size: 1.1rem;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            transition: background-color 0.3s;
+        }
+        
+        .accordion-header:hover {
+            background-color: #f9f9f9;
+        }
+        
+        .accordion-header i {
+            transition: transform 0.3s;
+        }
+        
+        .accordion-header.active i {
+            transform: rotate(180deg);
+        }
+        
+        .accordion-content {
+            padding: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s, padding 0.3s;
+        }
+        
+        .accordion-content.active {
+            padding: 1.2rem;
+            max-height: 500px;
+        }
+        
+        /* Login Page */
+        .login-container {
+            display: flex;
+            min-height: 80vh;
+            align-items: center;
+        }
+        
+        .login-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            padding: 2.5rem;
+            width: 100%;
+            max-width: 450px;
+            margin: 2rem auto;
+        }
+        
+        .login-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .login-header h2 {
+            color: var(--primary-blue);
+            margin-bottom: 0.5rem;
+        }
+        
+        .login-options {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .login-option {
+            flex: 1;
+            text-align: center;
+            padding: 1rem;
+            border: 2px solid #eee;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .login-option.active {
+            border-color: var(--primary-blue);
+            background-color: #f0f7ff;
+        }
+        
+        .login-option i {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary-blue);
+        }
+        
+        .guest-login {
+            text-align: center;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #eee;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .desktop-nav {
+                display: none;
+            }
+            
+            .mobile-nav {
+                display: flex;
+                flex-direction: column;
+                gap: 1rem;
+                margin-top: 1rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .steps {
+                grid-template-columns: 1fr;
+            }
+            
+            .reports-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .login-options {
+                flex-direction: column;
+            }
+        }
+        
+        @media (min-width: 769px) {
+            .mobile-nav {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <a href="#" class="logo" onclick="showPage('welcome-page')">
+                <svg class="logo-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="20" y="30" width="60" height="40" rx="5" fill="#1e88e5"/>
+                    <rect x="35" y="10" width="30" height="20" rx="3" fill="#43a047"/>
+                    <circle cx="50" cy="20" r="5" fill="white"/>
+                    <path d="M30 70 L70 70" stroke="white" stroke-width="3"/>
+                    <path d="M40 50 L40 30" stroke="white" stroke-width="2"/>
+                    <path d="M60 50 L60 30" stroke="white" stroke-width="2"/>
+                    <path d="M30 40 L20 40" stroke="white" stroke-width="2"/>
+                    <path d="M70 40 L80 40" stroke="white" stroke-width="2"/>
+                    <path d="M35 80 L35 70" stroke="#43a047" stroke-width="3"/>
+                    <path d="M65 80 L65 70" stroke="#43a047" stroke-width="3"/>
+                </svg>
+                <span class="logo-text">SwachhUni</span>
+            </a>
+            
+            <button class="mobile-menu-btn">☰</button>
+            
+            <nav class="desktop-nav">
+                <ul>
+                    <li><a href="#" class="active-nav" onclick="showPage('welcome-page')">Home</a></li>
+                    <li><a href="#" onclick="showPage('report-page')">Report Issue</a></li>
+                    <li><a href="#" onclick="showPage('leaderboard-page')">Leaderboard</a></li>
+                    <li><a href="#" onclick="showPage('info-page')">Info</a></li>
+                    <li><a href="#" onclick="showPage('login-page')">Login</a></li>
+                </ul>
+            </nav>
+        </div>
+        
+        <nav class="mobile-nav" style="display: none;">
+            <ul>
+                <li><a href="#" class="active-nav" onclick="showPage('welcome-page')">Home</a></li>
+                <li><a href="#" onclick="showPage('report-page')">Report Issue</a></li>
+                <li><a href="#" onclick="showPage('leaderboard-page')">Leaderboard</a></li>
+                <li><a href="#" onclick="showPage('info-page')">Info</a></li>
+                <li><a href="#" onclick="showPage('login-page')">Login</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Welcome Page -->
+    <div id="welcome-page" class="page active">
+        <main>
+            <!-- Hero Section -->
+            <section class="hero">
+                <div class="container">
+                    <h1>Welcome to SwachhUni</h1>
+                    <p>Join the movement for a cleaner, greener campus. Report issues, track progress, and make a difference in your university community.</p>
+                    <a href="#" class="btn btn-large" onclick="showPage('report-page')">Report an Issue Now</a>
+                </div>
+            </section>
+
+            <!-- How It Works Section -->
+            <section class="how-it-works">
+                <div class="container">
+                    <h2 class="section-title">How It Works</h2>
+                    <div class="steps">
+                        <div class="step card">
+                            <div class="step-icon"><i class="fas fa-search"></i></div>
+                            <h3>Spot an Issue</h3>
+                            <p>Notice unclean areas, broken facilities, or maintenance needs around campus.</p>
+                        </div>
+                        <div class="step card">
+                            <div class="step-icon"><i class="fas fa-camera"></i></div>
+                            <h3>Take a Photo & Report</h3>
+                            <p>Use our simple form to submit the issue with details and location.</p>
+                        </div>
+                        <div class="step card">
+                            <div class="step-icon"><i class="fas fa-check-circle"></i></div>
+                            <h3>Get It Resolved</h3>
+                            <p>Track progress as campus maintenance addresses the reported issues.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Recent Reports Section -->
+            <section class="recent-reports">
+                <div class="container">
+                    <h2 class="section-title">Recently Resolved Issues</h2>
+                    <div class="reports-grid">
+                        <div class="card report-card">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/60a48658-f771-45b0-86d9-50082fd94523.png" alt="Recently cleaned restroom with modern fixtures and spotless surfaces" class="report-image">
+                            <div class="card-content">
+                                <h3>Restroom Maintenance</h3>
+                                <p><i class="fas fa-map-marker-alt"></i> North Block, 2nd Floor</p>
+                                <p><i class="fas fa-check-circle"></i> Resolved within 2 days</p>
+                            </div>
+                        </div>
+                        <div class="card report-card">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/62578a01-aa37-442b-bc1e-cd7d4c986f88.png" alt="Recently renovated campus garden with fresh plants and clean walkways" class="report-image">
+                            <div class="card-content">
+                                <h3>Garden Renovation</h3>
+                                <p><i class="fas fa-map-marker-alt"></i> Central Campus</p>
+                                <p><i class="fas fa-check-circle"></i> Resolved within 5 days</p>
+                            </div>
+                        </div>
+                        <div class="card report-card">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/bdb5127a-9c5e-4ea4-b901-9a54505e8566.png" alt="Newly repaired campus pathway with smooth surface and clear markings" class="report-image">
+                            <div class="card-content">
+                                <h3>Pathway Repair</h3>
+                                <p><i class="fas fa-map-marker-alt"></i> East Wing Entrance</p>
+                                <p><i class="fas fa-check-circle"></i> Resolved within 3 days</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Login Page -->
+    <div id="login-page" class="page">
+        <div class="login-container">
+            <div class="login-card">
+                <div class="login-header">
+                    <h2>Welcome Back</h2>
+                    <p>Sign in to your SwachhUni account</p>
+                </div>
+                
+                <div class="login-options">
+                    <div class="login-option active" onclick="selectLoginOption(this)">
+                        <i class="fas fa-user"></i>
+                        <p>Student</p>
+                    </div>
+                    <div class="login-option" onclick="selectLoginOption(this)">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                        <p>Faculty</p>
+                    </div>
+                    <div class="login-option" onclick="selectLoginOption(this)">
+                        <i class="fas fa-user-tie"></i>
+                        <p>Staff</p>
+                    </div>
+                </div>
+                
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="id-number" class="form-label">ID Number</label>
+                        <input type="text" id="id-number" class="form-input" placeholder="Enter your university ID" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="full-name" class="form-label">Full Name</label>
+                        <input type="text" id="full-name" class="form-input" placeholder="Enter your full name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email" class="form-label">Email Address</label>
+                        <input type="email" id="email" class="form-input" placeholder="Enter your email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone" class="form-label">Phone Number</label>
+                        <input type="tel" id="phone" class="form-input" placeholder="Enter your phone number" required>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Login to Account</button>
+                </form>
+                
+                <div class="guest-login">
+                    <p>Don't have an account?</p>
+                    <a href="#" class="btn btn-outline" style="width: 100%;" onclick="continueAsGuest()">Continue as Guest</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Report Issue Page -->
+    <div id="report-page" class="page">
+        <div class="container">
+            <div class="form-container">
+                <h2 class="section-title">Report a Campus Issue</h2>
+                
+                <div class="upload-area" id="uploadArea">
+                    <i class="fas fa-cloud-upload-alt upload-icon"></i>
+                    <p>Drag & drop an image here or click to browse</p>
+                    <p class="small">Maximum file size: 5MB</p>
+                    <input type="file" id="issueImage" accept="image/*" style="display: none;">
+                    <img id="imagePreview" class="image-preview" alt="Preview of uploaded issue image">
+                </div>
+                
+                <form id="report-form">
+                    <div class="form-group">
+                        <label for="report-name" class="form-label">Your Name</label>
+                        <input type="text" id="report-name" class="form-input" placeholder="Enter your full name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="department" class="form-label">Department</label>
+                        <select id="department" class="form-select" required>
+                            <option value="">Select Department</option>
+                            <option value="computer-science">Computer Science</option>
+                            <option value="engineering">Engineering</option>
+                            <option value="business">Business Administration</option>
+                            <option value="arts">Arts & Humanities</option>
+                            <option value="science">Science</option>
+                            <option value="medical">Medical</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="location" class="form-label">Issue Location</label>
+                        <select id="location" class="form-select" required>
+                            <option value="">Select Location</option>
+                            <option value="library">Library</option>
+                            <option value="cafeteria">Cafeteria</option>
+                            <option value="classroom">Classroom Block</option>
+                            <option value="hostel">Hostel</option>
+                            <option value="sports">Sports Complex</option>
+                            <option value="admin">Administration Building</option>
+                            <option value="grounds">Campus Grounds</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="role" class="form-label">Your Role</label>
+                        <select id="role" class="form-select" required>
+                            <option value="">Select Role</option>
+                            <option value="student">Student</option>
+                            <option value="teacher">Teacher</option>
+                            <option value="staff">Staff</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="description" class="form-label">Issue Description</label>
+                        <textarea id="description" class="form-input" placeholder="Please describe the issue in detail..." required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-large" style="width: 100%;">Submit Report</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Leaderboard Page -->
+    <div id="leaderboard-page" class="page">
+        <div class="container">
+            <h2 class="section-title">Top Contributors</h2>
+            
+            <div class="leaderboard-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Rank</th>
+                            <th>Name</th>
+                            <th>Department</th>
+                            <th>Role</th>
+                            <th>Reports</th>
+                            <th>Rewards</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="rank">1</td>
+                            <td>Rajesh Kumar</td>
+                            <td>Computer Science</td>
+                            <td>Student</td>
+                            <td>42</td>
+                            <td><i class="fas fa-trophy" style="color: gold;"></i> 5</td>
+                        </tr>
+                        <tr>
+                            <td class="rank">2</td>
+                            <td>Priya Sharma</td>
+                            <td>Engineering</td>
+                            <td>Student</td>
+                            <td>38</td>
+                            <td><i class="fas fa-trophy" style="color: silver;"></i> 3</td>
+                        </tr>
+                        <tr>
+                            <td class="rank">3</td>
+                            <td>Dr. Amit Verma</td>
+                            <td>Science</td>
+                            <td>Faculty</td>
+                            <td>35</td>
+                            <td><i class="fas fa-trophy" style="color: #cd7f32;"></i> 2</td>
+                        </tr>
+                        <tr>
+                            <td class="rank">4</td>
+                            <td>Sunil Patel</td>
+                            <td>Administration</td>
+                            <td>Staff</td>
+                            <td>29</td>
+                            <td><i class="fas fa-star" style="color: #1e88e5;"></i> 4</td>
+                        </tr>
+                        <tr>
+                            <td class="rank">5</td>
+                            <td>Ananya Singh</td>
+                            <td>Business</td>
+                            <td>Student</td>
+                            <td>27</td>
+                            <td><i class="fas fa-star" style="color: #1e88e5;"></i> 3</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <h2 class="section-title" style="margin-top: 3rem;">Recently Resolved Issues</h2>
+            <div class="reports-grid">
+                <div class="card report-card">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/facb4283-d0f9-40cc-bc74-77428adb1c1c.png" alt="Clean and well-maintained university restroom with modern facilities" class="report-image">
+                    <div class="card-content">
+                        <h3>Restroom Maintenance</h3>
+                        <p><i class="fas fa-map-marker-alt"></i> North Block, 2nd Floor</p>
+                        <p><i class="fas fa-user"></i> Reported by: Rajesh Kumar</p>
+                        <p><i class="fas fa-check-circle"></i> Resolved in 2 days</p>
+                    </div>
+                </div>
+                <div class="card report-card">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/c7aeb101-96cb-451f-a2b2-092801f7da95.png" alt="Beautifully maintained campus garden with blooming flowers and clean pathways" class="report-image">
+                    <div class="card-content">
+                        <h3>Garden Renovation</h3>
+                        <p><i class="fas fa-map-marker-alt"></i> Central Campus</p>
+                        <p><i class="fas fa-user"></i> Reported by: Priya Sharma</p>
+                        <p><i class="fas fa-check-circle"></i> Resolved in 5 days</p>
+                    </div>
+                </div>
+                <div class="card report-card">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/0fe69a6f-665f-4b4a-9a1b-ed1313fca973.png" alt="Newly repaired campus walkway with smooth pavement and clear markings" class="report-image">
+                    <div class="card-content">
+                        <h3>Pathway Repair</h3>
+                        <p><i class="fas fa-map-marker-alt"></i> East Wing Entrance</p>
+                        <p><i class="fas fa-user"></i> Reported by: Dr. Amit Verma</p>
+                        <p><i class="fas fa-check-circle"></i> Resolved in 3 days</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Information Page -->
+    <div id="info-page" class="page">
+        <div class="container">
+            <h2 class="section-title">About SwachhUni</h2>
+            
+            <div class="accordion">
+                <button class="accordion-header" onclick="toggleAccordion(this)">
+                    What is SwachhUni?
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="accordion-content">
+                    <p>SwachhUni is a campus cleanliness initiative that empowers students, teachers, and staff to report hygiene and maintenance issues across university campuses. Our platform promotes cleanliness, accountability, and sustainability through community participation.</p>
+                    <p>By providing an easy way to report issues and track their resolution, SwachhUni helps create a cleaner, healthier, and more pleasant campus environment for everyone.</p>
+                </div>
+            </div>
+            
+            <div class="accordion">
+                <button class="accordion-header" onclick="toggleAccordion(this)">
+                    Why Report Issues?
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="accordion-content">
+                    <p>Reporting issues through SwachhUni helps:</p>
+                    <ul>
+                        <li>Maintain a clean and hygienic campus environment</li>
+                        <li>Prevent small issues from becoming major problems</li>
+                        <li>Create a sense of community ownership and responsibility</li>
+                        <li>Provide valuable data to university administration for better resource allocation</li>
+                        <li>Ensure a pleasant and professional learning environment</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="accordion">
+                <button class="accordion-header" onclick="toggleAccordion(this)">
+                    How It Works
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="accordion-content">
+                    <p>Our process is simple and efficient:</p>
+                    <ol>
+                        <li><strong>Spot an Issue:</strong> Notice an area that needs attention</li>
+                        <li><strong>Report:</strong> Use our form to submit details and photos</li>
+                        <li><strong>Review:</strong> Our team validates and prioritizes the issue</li>
+                        <li><strong>Resolution:</strong> University maintenance addresses the problem</li>
+                        <li><strong>Confirmation:</strong> You receive updates and confirmation when resolved</li>
+                    </ol>
+                </div>
+            </div>
+            
+            <div class="accordion">
+                <button class="accordion-header" onclick="toggleAccordion(this)">
+                    What Issues Can Be Reported?
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="accordion-content">
+                    <p>You can report various campus issues including:</p>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem;">
+                        <div>
+                            <h4>Cleanliness Issues</h4>
+                            <ul>
+                                <li>Dirty restrooms</li>
+                                <li>Overflowing trash bins</li>
+                                <li>Unclean common areas</li>
+                                <li>Spills and stains</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4>Maintenance Issues</h4>
+                            <ul>
+                                <li>Broken furniture</li>
+                                <li>Faulty lighting</li>
+                                <li>Leaking pipes</li>
+                                <li>Electrical issues</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4>Infrastructure Issues</h4>
+                            <ul>
+                                <li>Damaged pathways</li>
+                                <li>Broken windows</li>
+                                <li>Parking area problems</li>
+                                <li>Landscape issues</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="accordion">
+                <button class="accordion-header" onclick="toggleAccordion(this)">
+                    Recognition Program
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="accordion-content">
+                    <p>We believe in recognizing and rewarding our most active contributors:</p>
+                    <ul>
+                        <li><strong>Certificates:</strong> Monthly certificates for top contributors</li>
+                        <li><strong>Digital Badges:</strong> Earn badges for different achievement levels</li>
+                        <li><strong>Leaderboard:</strong> Feature on our monthly leaderboard</li>
+                        <li><strong>University Recognition:</strong> Special recognition from university administration</li>
+                        <li><strong>Prize Incentives:</strong> occasional prizes for exceptional contributors</li>
+                    </ul>
+                    <p>Points are awarded based on the severity and impact of reported issues, with bonus points for timely reporting and follow-up.</p>
+                </div>
+            </div>
+            
+            <div class="accordion">
+                <button class="accordion-header" onclick="toggleAccordion(this)">
+                    Privacy & Data Security
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="accordion-content">
+                    <p>We take your privacy and data security seriously:</p>
+                    <ul>
+                        <li>Personal information is only used for reporting and communication purposes</li>
+                        <li>Report data is anonymized in public displays</li>
+                        <li>We comply with all applicable data protection regulations</li>
+                        <li>You can request deletion of your data at any time</li>
+                        <li>All data is stored securely with encryption</li>
+                    </ul>
+                    <p>For more details, please refer to our complete Privacy Policy available on the university website.</p>
+                </div>
+            </div>
+            
+            <div class="accordion">
+                <button class="accordion-header" onclick="toggleAccordion(this)">
+                    Contact Us
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="accordion-content">
+                    <p>We're here to help! Reach out to us through:</p>
+                    <ul>
+                        <li><strong>Email:</strong> support@swachhuni.edu</li>
+                        <li><strong>Phone:</strong> +91-XXXXX-XXXXX</li>
+                        <li><strong>Office:</strong> Administration Building, Room 205</li>
+                        <li><strong>Hours:</strong> Monday-Friday, 9AM-5PM</li>
+                    </ul>
+                    <p>For urgent campus maintenance issues outside office hours, please contact campus security at extension 101.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+            </div>
+            <p>© 2023 SwachhUni. All rights reserved.</p>
+            <p>Campus Cleanliness Initiative</p>
+        </div>
+    </footer>
+
+    <script>
+        // Page navigation
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById(pageId).classList.add('active');
+            
+            document.querySelectorAll('nav a').forEach(link => {
+                link.classList.remove('active-nav');
+            });
+            
+            event.target.classList.add('active-nav');
+            
+            window.scrollTo(0, 0);
+        }
+        
+        // Mobile menu toggle
+        document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
+            const mobileNav = document.querySelector('.mobile-nav');
+            mobileNav.style.display = mobileNav.style.display === 'flex' ? 'none' : 'flex';
+        });
+        
+        // Login option selection
+        function selectLoginOption(element) {
+            document.querySelectorAll('.login-option').forEach(option => {
+                option.classList.remove('active');
+            });
+            element.classList.add('active');
+        }
+        
+        // Continue as guest function
+        function continueAsGuest() {
+            alert('Continuing as guest. You can report issues but won\'t be eligible for rewards.');
+            showPage('report-page');
+        }
+        
+        // Image upload functionality
+        const uploadArea = document.getElementById('uploadArea');
+        const fileInput = document.getElementById('issueImage');
+        const imagePreview = document.getElementById('imagePreview');
+        
+        uploadArea.addEventListener('click', () => {
+            fileInput.click();
+        });
+        
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.style.borderColor = '#1e88e5';
+            uploadArea.style.backgroundColor = '#f0f7ff';
+        });
+        
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.style.borderColor = '#ddd';
+            uploadArea.style.backgroundColor = 'transparent';
+        });
+        
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.style.borderColor = '#ddd';
+            uploadArea.style.backgroundColor = 'transparent';
+            
+            if (e.dataTransfer.files.length) {
+                fileInput.files = e.dataTransfer.files;
+                handleImageUpload(e.dataTransfer.files[0]);
+            }
+        });
+        
+        fileInput.addEventListener('change', () => {
+            if (fileInput.files.length) {
+                handleImageUpload(fileInput.files[0]);
+            }
+        });
+        
+        function handleImageUpload(file) {
+            if (file.type.startsWith('image/')) {
+                const reader = new FileReader();
+                
+                reader.onload = function(e) {
+                    imagePreview.src = e.target.result;
+                    imagePreview.style.display = 'block';
+                    uploadArea.querySelector('p').textContent = 'Image uploaded successfully!';
+                };
+                
+                reader.readAsDataURL(file);
+            } else {
+                alert('Please upload an image file.');
+            }
+        }
+        
+        // Form submissions
+        document.getElementById('login-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Login successful! Welcome to SwachhUni.');
+            showPage('welcome-page');
+        });
+        
+        document.getElementById('report-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your report! We will address this issue soon.');
+            this.reset();
+            imagePreview.style.display = 'none';
+            uploadArea.querySelector('p').textContent = 'Drag & drop an image here or click to browse';
+            showPage('welcome-page');
+        });
+        
+        // Accordion functionality
+        function toggleAccordion(element) {
+            const content = element.nextElementSibling;
+            const isActive = content.classList.contains('active');
+            
+            // Close all accordions
+            document.querySelectorAll('.accordion-content').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            document.querySelectorAll('.accordion-header').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // Open clicked one if it wasn't already active
+            if (!isActive) {
+                content.classList.add('active');
+                element.classList.add('active');
+            }
+        }
+    </script>
+</body>
+</html>
